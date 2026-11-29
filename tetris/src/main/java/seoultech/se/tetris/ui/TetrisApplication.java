@@ -93,7 +93,7 @@ public final class TetrisApplication implements ScreenNavigator {
     /**
      * 선택한 대전 모드로 로컬 대전 시작.
      *
-     * <p>설정의 난이도·화면 크기·색맹 모드를 두 플레이어에게 똑같이 적용한다. (3차 팀 결정: 로컬 대전 난이도는 설정의 난이도)
+     * <p>설정의 로컬 대전 탭에서 정한 난이도·화면 크기·색맹 모드를 두 플레이어에게 똑같이 적용한다.
      * 두 플레이어는 같은 seed로 블럭 순서가 같다.
      */
     @Override
@@ -103,7 +103,7 @@ public final class TetrisApplication implements ScreenNavigator {
         AppSettings settings = savedSettings(new PropertiesAppSettingsService());
         PropertiesBattleKeyConfigService battleKeys = new PropertiesBattleKeyConfigService();
         loadOrDefault(battleKeys::load);
-        VersusMatch match = LocalMatch.create(mode, settings.difficulty(), new Random().nextLong());
+        VersusMatch match = LocalMatch.create(mode, settings.battleDifficulty(), new Random().nextLong());
         closeMenu();
         closeEndScreen();
         closeGame();
@@ -126,7 +126,7 @@ public final class TetrisApplication implements ScreenNavigator {
         p2pModel = new P2PModel(
                 connector,
                 p2pSettings,
-                () -> savedSettings(new PropertiesAppSettingsService()).difficulty(),
+                () -> savedBattleDifficulty(new PropertiesAppSettingsService()),
                 this::returnFromP2PToMenu,
                 this::startP2PMatch,
                 reason -> returnToP2PScreen(),
@@ -236,6 +236,14 @@ public final class TetrisApplication implements ScreenNavigator {
      */
     static Difficulty savedDifficulty(PropertiesAppSettingsService settings) {
         return savedSettings(settings).difficulty();
+    }
+
+    /**
+     * 설정의 로컬 대전 탭에 저장된 난이도. 로컬 대전 모드와, P2P 대전 모드에서 서버가 처음 정하는 난이도에 쓴다.
+     * 설정 파일을 읽을 수 없으면 기본 난이도다. ({@link #savedDifficulty} 참고)
+     */
+    static Difficulty savedBattleDifficulty(PropertiesAppSettingsService settings) {
+        return savedSettings(settings).battleDifficulty();
     }
 
     /** 저장된 설정 전체. 설정 파일을 읽을 수 없으면 기본 설정이다. ({@link #savedDifficulty} 참고) */
