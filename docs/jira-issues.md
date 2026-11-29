@@ -3,7 +3,7 @@
 > 팀의 작업 계획과 진행 상태는 Jira `TET` 프로젝트에서 관리했다.
 > Jira는 팀원만 볼 수 있어서, 이 문서에 이슈 목록과 연결된 GitHub Issue·PR을 옮겨 둔다.
 
-- 범위: 3차 구현까지의 TET-5~TET-95 (2026-11-29 기준). 아래 91건은 모두 완료 상태다.
+- 범위: 3차 구현까지의 TET-5~TET-96 (2026-11-29 기준). 아래 92건은 모두 완료 상태다.
 - 제목과 유형은 Jira에 기록된 값을 그대로 옮겼다.
 - 날짜는 Jira의 생성·완료 시각(KST)이고, 연도는 모두 2026년이다.
 
@@ -13,10 +13,10 @@
 
 | 담당 | 스토리 | 작업 | 합계 |
 |---|---:|---:|---:|
-| 전재균 | 14 | 24 | 38 |
+| 전재균 | 14 | 25 | 39 |
 | 김현서 | 11 | 12 | 23 |
 | Junhyuk Park | 0 | 30 | 30 |
-| **합계** | **25** | **66** | **91** |
+| **합계** | **25** | **67** | **92** |
 
 ---
 
@@ -115,6 +115,7 @@
 | TET-93 | refactor: P2P 대전 모드 화면(첫 화면·방 생성·참여·대기실·게임 나가기 메뉴)에 레트로 디자인 적용 | 작업 | Junhyuk Park | 11-26 | 11-29 | [#175](https://github.com/2026-SE-Team-9/se-tetris-team9/issues/175) | [#176](https://github.com/2026-SE-Team-9/se-tetris-team9/pull/176) |
 | TET-94 | refactor: 스코어보드 화면에 레트로 디자인 적용 | 작업 | Junhyuk Park | 11-27 | 11-29 | [#177](https://github.com/2026-SE-Team-9/se-tetris-team9/issues/177) | [#178](https://github.com/2026-SE-Team-9/se-tetris-team9/pull/178) |
 | TET-95 | refactor: 대전 모드 선택 화면과 게임 중 확인 대화상자에 레트로 디자인 적용 | 작업 | Junhyuk Park | 11-27 | 11-29 | [#179](https://github.com/2026-SE-Team-9/se-tetris-team9/issues/179) | [#180](https://github.com/2026-SE-Team-9/se-tetris-team9/pull/180) |
+| TET-96 | fix: 로컬 대전·P2P 대전이 설정의 로컬 대전 탭 난이도로 시작하도록 수정 | 작업 | 전재균 | 11-29 | 11-29 | [#181](https://github.com/2026-SE-Team-9/se-tetris-team9/issues/181) | [#183](https://github.com/2026-SE-Team-9/se-tetris-team9/pull/183) |
 
 ---
 
@@ -129,4 +130,4 @@
 - TET-83은 Issue가 #151·#157 두 개 만들어졌다. PR #158이 닫은 #157만 적었다.
 - TET-84는 TET-82와 범위가 겹쳐 PR #161을 병합하지 않고 닫았다. 그래서 병합된 PR이 없다.
 - TET-73·74는 Jira 제목에 유형 접두어(feat:, docs: 등)가 없어 그대로 옮겼다.
-- 이 문서를 갱신한 TET-97과, 같은 때 진행한 TET-96은 목록에 없다.
+- 이 문서를 갱신한 TET-97은 목록에 없다.
