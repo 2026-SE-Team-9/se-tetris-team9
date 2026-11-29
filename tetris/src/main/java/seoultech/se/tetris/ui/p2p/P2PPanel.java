@@ -8,8 +8,12 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.awt.Toolkit;
+import java.awt.datatransfer.DataFlavor;
+import java.awt.datatransfer.UnsupportedFlavorException;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
 
@@ -70,6 +74,19 @@ public class P2PPanel extends JPanel {
         addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent event) {
+                if (event.isControlDown() || event.isMetaDown()) {
+                    if (event.getKeyCode() == KeyEvent.VK_C) {
+                        actions.copy();
+                        return;
+                    }
+                    if (event.getKeyCode() == KeyEvent.VK_V) {
+                        String text = readClipboardText();
+                        if (text != null) {
+                            actions.paste(text);
+                        }
+                        return;
+                    }
+                }
                 handleKey(event.getKeyCode());
             }
 
@@ -90,7 +107,17 @@ public class P2PPanel extends JPanel {
             case KeyEvent.VK_ENTER -> actions.select();
             case KeyEvent.VK_ESCAPE -> actions.back();
             case KeyEvent.VK_BACK_SPACE -> actions.erase();
+            case KeyEvent.VK_S -> actions.openSettings();
             default -> { }
+        }
+    }
+
+    private static String readClipboardText() {
+        try {
+            Object data = Toolkit.getDefaultToolkit().getSystemClipboard().getData(DataFlavor.stringFlavor);
+            return data instanceof String text ? text : null;
+        } catch (UnsupportedFlavorException | IOException | IllegalStateException e) {
+            return null;
         }
     }
 
@@ -198,8 +225,17 @@ public class P2PPanel extends JPanel {
             y += 36;
         }
 
-        paintProgress(g2, frame.y + frame.height + 46);
-        hint(g2, state.failure() != null ? "Enter 다시 시도   Esc 취소" : "Esc 취소");
+        int progressY = frame.y + frame.height + 46;
+        paintProgress(g2, progressY);
+        if (state.isAddressCopied()) {
+            g2.setFont(RetroTheme.mono(Font.BOLD, 13));
+            g2.setColor(SUCCESS);
+            drawCentered(g2, "주소가 클립보드에 복사되었습니다", progressY + 32);
+        }
+        String hostHint = state.failure() != null
+                ? "Enter 다시 시도   S 설정 열기   Esc 취소"
+                : "Ctrl+C 주소 복사   S 설정 열기   Esc 취소";
+        hint(g2, hostHint);
     }
 
     /**
@@ -213,12 +249,17 @@ public class P2PPanel extends JPanel {
         if (text == null) {
             return;
         }
-        Color color = error != null ? ERROR : RetroTheme.CYAN;
-        int width = g2.getFontMetrics().stringWidth(text);
-        int x = (getWidth() - width) / 2 + 7;
-        g2.setColor(color);
-        g2.fillRect(x - 14, y - 9, 8, 8);
-        g2.drawString(text, x, y);
+        g2.setColor(error != null ? ERROR : RetroTheme.CYAN);
+        String[] lines = text.split("\n");
+        for (int i = 0; i < lines.length; i++) {
+            int width = g2.getFontMetrics().stringWidth(lines[i]);
+            int x = (getWidth() - width) / 2 + 7;
+            int lineY = y + i * 20;
+            if (i == 0) {
+                g2.fillRect(x - 14, lineY - 9, 8, 8);   // 상태 표시 사각형은 첫 줄에만
+            }
+            g2.drawString(lines[i], x, lineY);
+        }
     }
 
     /** 연결 실패와 잘못된 입력 중 표시할 안내. 없으면 {@code null} */
@@ -255,7 +296,7 @@ public class P2PPanel extends JPanel {
 
         paintProgress(g2, 340);
         paintRecent(g2);
-        hint(g2, state.isConnecting() ? "Esc 접속 취소" : "↑ ↓ 이동   Enter 접속·선택   Esc 뒤로");
+        hint(g2, state.isConnecting() ? "Esc 접속 취소" : "↑ ↓ 이동   Ctrl+V 붙여넣기   Enter 접속·선택   Esc 뒤로");
     }
 
     /** 이름표와 입력칸. 선택된 칸은 노란 테두리와 커서(_)로 표시한다. */
