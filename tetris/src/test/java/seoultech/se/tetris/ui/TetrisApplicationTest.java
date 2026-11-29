@@ -53,4 +53,42 @@ class TetrisApplicationTest {
                     TetrisApplication.savedDifficulty(new PropertiesAppSettingsService(file)));
         }
     }
+
+    @Nested
+    @DisplayName("대전 시작 난이도")
+    class SavedBattleDifficulty {
+
+        @Test
+        @DisplayName("1인 모드 난이도와 따로, 로컬 대전 탭에 저장된 난이도로 시작한다")
+        void usesSavedBattleDifficulty() {
+            Path file = directory.resolve("settings.properties");
+            new PropertiesAppSettingsService(file).save(new AppSettings(
+                    ScreenSize.MEDIUM, false, Difficulty.EASY,
+                    ScreenSize.MEDIUM, false, Difficulty.HARD));
+
+            assertEquals(Difficulty.HARD,
+                    TetrisApplication.savedBattleDifficulty(new PropertiesAppSettingsService(file)));
+            assertEquals(Difficulty.EASY,
+                    TetrisApplication.savedDifficulty(new PropertiesAppSettingsService(file)));
+        }
+
+        @Test
+        @DisplayName("대전 난이도가 없는 이전 설정 파일이면 기본 난이도로 시작한다")
+        void usesDefaultDifficultyForOldSettingsFile() throws IOException {
+            Path file = directory.resolve("settings.properties");
+            Files.writeString(file, "screenSize=MEDIUM\ncolorBlind=false\ndifficulty=HARD\n");
+
+            assertEquals(Difficulty.DEFAULT,
+                    TetrisApplication.savedBattleDifficulty(new PropertiesAppSettingsService(file)));
+        }
+
+        @Test
+        @DisplayName("설정 파일을 읽을 수 없으면 예외 없이 기본 난이도로 시작한다")
+        void usesDefaultDifficultyWhenSettingsCannotBeRead() throws IOException {
+            Path file = Files.createDirectory(directory.resolve("settings.properties"));
+
+            assertEquals(Difficulty.DEFAULT,
+                    TetrisApplication.savedBattleDifficulty(new PropertiesAppSettingsService(file)));
+        }
+    }
 }
